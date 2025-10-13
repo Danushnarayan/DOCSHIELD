@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Upload, FileText, CreditCard, IdCard, X } from 'lucide-react';
+import { Upload, FileText, CreditCard, Passport, X } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
 const DOCUMENT_TYPES = [
   { id: 'aadhar', name: 'Aadhar Card', icon: CreditCard },
   { id: 'pan', name: 'PAN Card', icon: FileText },
-  { id: 'passport', name: 'IdCard', icon: IdCard },
+  { id: 'passport', name: 'Passport', icon: Passport },
 ];
 
 export default function DocumentUpload({ onUpload }) {

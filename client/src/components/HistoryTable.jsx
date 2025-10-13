@@ -10,12 +10,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { FileText, CreditCard, IdCard, Search, Download, Eye, Trash2 } from 'lucide-react';
+import { FileText, CreditCard, Passport, Search, Download, Eye, Trash2 } from 'lucide-react';
 
 const DOCUMENT_ICONS = {
   aadhar: CreditCard,
   pan: FileText,
-  passport: IdCard,
+  passport: Passport,
 };
 
 export default function HistoryTable({ documents = [] }) {
@@ -68,7 +68,7 @@ export default function HistoryTable({ documents = [] }) {
               <SelectItem value="all">All Types</SelectItem>
               <SelectItem value="aadhar">Aadhar Card</SelectItem>
               <SelectItem value="pan">PAN Card</SelectItem>
-              <SelectItem value="passport">IdCard</SelectItem>
+              <SelectItem value="passport">Passport</SelectItem>
             </SelectContent>
           </Select>
 

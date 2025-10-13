@@ -15,7 +15,6 @@ export default function ProcessingView({ onComplete }) {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    // Simulate processing steps
     const interval = setInterval(() => {
       setProgress((prev) => {
         if (prev >= 100) {
@@ -56,7 +55,6 @@ export default function ProcessingView({ onComplete }) {
               const Icon = step.icon;
               const isComplete = index < currentStep;
               const isCurrent = index === currentStep;
-              const isPending = index > currentStep;
 
               return (
                 <div
