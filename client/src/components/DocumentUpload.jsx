@@ -39,26 +39,34 @@ export default function DocumentUpload({ onUpload }) {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div>
-        <h2 className="text-lg font-semibold mb-2">Select Document Type</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <h2 className="text-2xl font-bold mb-1 bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">Select Document Type</h2>
+        <p className="text-muted-foreground mb-4">Choose the type of document you want to verify</p>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {DOCUMENT_TYPES.map((type) => {
             const Icon = type.icon;
+            const isSelected = selectedType === type.id;
             return (
               <Card
                 key={type.id}
-                className={`p-4 cursor-pointer hover-elevate transition-all ${
-                  selectedType === type.id ? 'ring-2 ring-primary' : ''
+                className={`p-6 cursor-pointer hover-elevate transition-all duration-300 border-2 ${
+                  isSelected 
+                    ? 'border-primary bg-primary/5 shadow-lg shadow-primary/20' 
+                    : 'border-transparent hover:border-primary/30'
                 }`}
                 onClick={() => setSelectedType(type.id)}
                 data-testid={`card-document-${type.id}`}
               >
-                <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-md bg-primary/10">
-                    <Icon className="h-5 w-5 text-primary" />
+                <div className="flex flex-col items-center gap-3 text-center">
+                  <div className={`p-4 rounded-xl transition-all duration-300 ${
+                    isSelected 
+                      ? 'bg-gradient-to-br from-primary to-primary/60 shadow-lg shadow-primary/30' 
+                      : 'bg-primary/10'
+                  }`}>
+                    <Icon className={`h-6 w-6 ${isSelected ? 'text-primary-foreground' : 'text-primary'}`} />
                   </div>
-                  <span className="font-medium">{type.name}</span>
+                  <span className={`font-semibold ${isSelected ? 'text-primary' : ''}`}>{type.name}</span>
                 </div>
               </Card>
             );
@@ -67,10 +75,13 @@ export default function DocumentUpload({ onUpload }) {
       </div>
 
       <div>
-        <h2 className="text-lg font-semibold mb-2">Upload Document</h2>
+        <h2 className="text-2xl font-bold mb-1 bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">Upload Document</h2>
+        <p className="text-muted-foreground mb-4">Drag and drop or click to select your document</p>
         <div
-          className={`border-2 border-dashed rounded-lg p-8 text-center transition-colors ${
-            isDragging ? 'border-primary bg-primary/5' : 'border-border'
+          className={`border-2 border-dashed rounded-xl p-12 text-center transition-all duration-300 ${
+            isDragging 
+              ? 'border-primary bg-gradient-to-br from-primary/10 to-primary/5 shadow-lg shadow-primary/20 scale-[1.02]' 
+              : 'border-border hover:border-primary/50 hover:bg-accent/30'
           }`}
           onDragOver={(e) => {
             e.preventDefault();
@@ -81,11 +92,13 @@ export default function DocumentUpload({ onUpload }) {
           data-testid="dropzone-upload"
         >
           {file ? (
-            <div className="space-y-4">
-              <div className="flex items-center justify-center gap-3 p-4 bg-accent rounded-md">
-                <FileText className="h-8 w-8 text-primary" />
+            <div className="space-y-4 animate-in fade-in duration-300">
+              <div className="flex items-center justify-center gap-4 p-6 bg-gradient-to-br from-accent to-accent/50 rounded-xl shadow-md">
+                <div className="p-3 rounded-lg bg-primary/10">
+                  <FileText className="h-8 w-8 text-primary" />
+                </div>
                 <div className="flex-1 text-left">
-                  <p className="font-medium" data-testid="text-filename">{file.name}</p>
+                  <p className="font-semibold text-lg" data-testid="text-filename">{file.name}</p>
                   <p className="text-sm text-muted-foreground">
                     {(file.size / 1024 / 1024).toFixed(2)} MB
                   </p>
@@ -95,23 +108,24 @@ export default function DocumentUpload({ onUpload }) {
                   size="icon"
                   onClick={() => setFile(null)}
                   data-testid="button-remove-file"
+                  className="hover:bg-destructive/10 hover:text-destructive"
                 >
-                  <X className="h-4 w-4" />
+                  <X className="h-5 w-5" />
                 </Button>
               </div>
-              <Button onClick={handleUpload} className="w-full" data-testid="button-analyze">
+              <Button onClick={handleUpload} className="w-full h-12 text-base shadow-lg shadow-primary/30" data-testid="button-analyze">
                 Analyze Document
               </Button>
             </div>
           ) : (
-            <div className="space-y-4">
-              <div className="mx-auto w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
-                <Upload className="h-8 w-8 text-primary" />
+            <div className="space-y-6">
+              <div className="mx-auto w-20 h-20 rounded-full bg-gradient-to-br from-primary to-primary/60 flex items-center justify-center shadow-xl shadow-primary/30 animate-bounce">
+                <Upload className="h-10 w-10 text-primary-foreground" />
               </div>
               <div>
-                <p className="text-lg font-medium mb-1">Drop your document here</p>
-                <p className="text-sm text-muted-foreground mb-4">
-                  or click to browse
+                <p className="text-xl font-semibold mb-2">Drop your document here</p>
+                <p className="text-sm text-muted-foreground mb-6">
+                  or click the button below to browse
                 </p>
                 <input
                   type="file"
@@ -122,15 +136,15 @@ export default function DocumentUpload({ onUpload }) {
                   data-testid="input-file"
                 />
                 <label htmlFor="file-upload">
-                  <Button asChild variant="outline">
+                  <Button asChild variant="outline" className="border-2 hover:border-primary">
                     <span>Choose File</span>
                   </Button>
                 </label>
               </div>
               <div className="flex gap-2 justify-center flex-wrap">
-                <Badge variant="secondary">JPG</Badge>
-                <Badge variant="secondary">PNG</Badge>
-                <Badge variant="secondary">PDF</Badge>
+                <Badge variant="secondary" className="px-3 py-1">JPG</Badge>
+                <Badge variant="secondary" className="px-3 py-1">PNG</Badge>
+                <Badge variant="secondary" className="px-3 py-1">PDF</Badge>
               </div>
             </div>
           )}

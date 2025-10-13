@@ -41,9 +41,9 @@ export default function HistoryPage() {
     <div className="min-h-screen bg-background">
       <Header />
       <main className="mx-auto max-w-7xl px-4 sm:px-6 py-8">
-        <div className="mb-6">
-          <h1 className="text-3xl font-semibold">Document History</h1>
-          <p className="text-muted-foreground mt-2">
+        <div className="mb-8">
+          <h1 className="text-4xl font-bold bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent mb-2">Document History</h1>
+          <p className="text-muted-foreground text-lg">
             View and manage your scanned documents
           </p>
         </div>

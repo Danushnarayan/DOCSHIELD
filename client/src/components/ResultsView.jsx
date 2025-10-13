@@ -48,18 +48,23 @@ export default function ResultsView({ result, onNewScan }) {
   const StatusIcon = statusConfig.icon;
 
   return (
-    <div className="max-w-6xl mx-auto space-y-6">
-      <Card className="p-6">
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-          <div className="flex items-center gap-3">
-            <div className={`p-3 rounded-full ${statusConfig.bgColor}`}>
-              <StatusIcon className={`h-6 w-6 ${statusConfig.color}`} />
+    <div className="max-w-6xl mx-auto space-y-6 animate-in fade-in duration-500">
+      <Card className="p-8 shadow-2xl border-2 border-primary/20 bg-gradient-to-br from-card to-card/50">
+        <div className="flex flex-wrap items-center justify-between gap-6 mb-8">
+          <div className="flex items-center gap-4">
+            <div className={`p-5 rounded-2xl shadow-2xl ${statusConfig.bgColor} ${
+              result.status === 'verified' ? 'shadow-chart-2/50' : 
+              result.status === 'suspicious' ? 'shadow-chart-3/50' : 
+              'shadow-destructive/50'
+            }`}>
+              <StatusIcon className={`h-10 w-10 ${statusConfig.color}`} />
             </div>
             <div>
-              <h2 className="text-2xl font-semibold" data-testid="text-status">
+              <h2 className="text-3xl font-bold mb-1" data-testid="text-status">
                 {statusConfig.label}
               </h2>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-base text-muted-foreground flex items-center gap-2">
+                <span className="inline-block w-2 h-2 rounded-full bg-primary"></span>
                 Document Type: {result.documentType}
               </p>
             </div>
@@ -76,24 +81,33 @@ export default function ResultsView({ result, onNewScan }) {
           </div>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
-          <div className="space-y-4">
-            <div>
-              <h3 className="text-sm font-medium mb-3">Confidence Score</h3>
-              <div className="space-y-2">
-                <div className="flex justify-between text-sm">
-                  <span className="text-muted-foreground">Authenticity</span>
-                  <span className="font-mono font-semibold" data-testid="text-confidence">
+        <div className="grid md:grid-cols-2 gap-8">
+          <div className="space-y-6">
+            <div className="p-6 rounded-xl bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/20">
+              <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
+                <div className="w-1 h-6 bg-primary rounded-full"></div>
+                Confidence Score
+              </h3>
+              <div className="space-y-3">
+                <div className="flex justify-between items-baseline">
+                  <span className="text-muted-foreground font-medium">Authenticity Level</span>
+                  <span className="font-mono font-bold text-3xl text-primary" data-testid="text-confidence">
                     {result.confidence}%
                   </span>
                 </div>
-                <Progress value={result.confidence} className="h-3" />
+                <div className="relative">
+                  <Progress value={result.confidence} className="h-4 shadow-inner" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent"></div>
+                </div>
               </div>
             </div>
 
             <div>
-              <h3 className="text-sm font-medium mb-3">Extracted Information</h3>
-              <Card className="p-4 bg-muted/50">
+              <h3 className="text-lg font-bold mb-3 flex items-center gap-2">
+                <div className="w-1 h-6 bg-primary rounded-full"></div>
+                Extracted Information
+              </h3>
+              <Card className="p-5 bg-gradient-to-br from-muted/50 to-muted/30 border border-border/50">
                 <dl className="space-y-2 text-sm">
                   {Object.entries(result.extractedData || {}).map(([key, value]) => (
                     <div key={key} className="flex justify-between">

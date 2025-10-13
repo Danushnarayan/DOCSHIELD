@@ -44,8 +44,8 @@ export default function HistoryTable({ documents = [] }) {
   });
 
   return (
-    <div className="space-y-4">
-      <Card className="p-4">
+    <div className="space-y-6">
+      <Card className="p-6 shadow-lg border-primary/10 bg-gradient-to-br from-card to-card/50">
         <div className="flex flex-wrap gap-4">
           <div className="flex-1 min-w-[200px]">
             <div className="relative">
@@ -87,33 +87,34 @@ export default function HistoryTable({ documents = [] }) {
       </Card>
 
       {filteredDocuments.length === 0 ? (
-        <Card className="p-12 text-center">
-          <div className="mx-auto w-16 h-16 rounded-full bg-muted flex items-center justify-center mb-4">
-            <FileText className="h-8 w-8 text-muted-foreground" />
+        <Card className="p-16 text-center bg-gradient-to-br from-muted/30 to-muted/10 border-dashed border-2">
+          <div className="mx-auto w-20 h-20 rounded-full bg-gradient-to-br from-primary/20 to-primary/10 flex items-center justify-center mb-6 shadow-xl shadow-primary/20">
+            <FileText className="h-10 w-10 text-primary" />
           </div>
-          <h3 className="text-lg font-semibold mb-2">No documents found</h3>
-          <p className="text-muted-foreground">
+          <h3 className="text-2xl font-bold mb-3">No documents found</h3>
+          <p className="text-muted-foreground text-lg">
             {searchQuery || filterType !== 'all' || filterStatus !== 'all'
               ? 'Try adjusting your filters'
               : 'Upload your first document to get started'}
           </p>
         </Card>
       ) : (
-        <div className="space-y-2">
+        <div className="space-y-3">
           {filteredDocuments.map((doc) => {
             const Icon = DOCUMENT_ICONS[doc.type] || FileText;
             return (
-              <Card key={doc.id} className="p-4 hover-elevate" data-testid={`card-document-${doc.id}`}>
+              <Card key={doc.id} className="p-5 hover-elevate transition-all duration-300 hover:shadow-xl hover:shadow-primary/10 border-l-4 border-l-transparent hover:border-l-primary" data-testid={`card-document-${doc.id}`}>
                 <div className="flex flex-wrap items-center gap-4">
-                  <div className="flex items-center gap-3 flex-1 min-w-[200px]">
-                    <div className="p-2 rounded-md bg-primary/10">
-                      <Icon className="h-5 w-5 text-primary" />
+                  <div className="flex items-center gap-4 flex-1 min-w-[200px]">
+                    <div className="p-3 rounded-xl bg-gradient-to-br from-primary/20 to-primary/10 shadow-md">
+                      <Icon className="h-6 w-6 text-primary" />
                     </div>
                     <div>
-                      <p className="font-medium" data-testid={`text-filename-${doc.id}`}>
+                      <p className="font-semibold text-base" data-testid={`text-filename-${doc.id}`}>
                         {doc.fileName}
                       </p>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-sm text-muted-foreground flex items-center gap-1">
+                        <span className="inline-block w-1.5 h-1.5 rounded-full bg-muted-foreground/50"></span>
                         {new Date(doc.date).toLocaleDateString('en-US', {
                           year: 'numeric',
                           month: 'short',
@@ -123,11 +124,14 @@ export default function HistoryTable({ documents = [] }) {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-6">
                     {getStatusBadge(doc.status)}
-                    <span className="font-mono text-sm font-medium" data-testid={`text-confidence-${doc.id}`}>
-                      {doc.confidence}%
-                    </span>
+                    <div className="text-right">
+                      <p className="text-xs text-muted-foreground mb-1">Score</p>
+                      <span className="font-mono text-lg font-bold text-primary" data-testid={`text-confidence-${doc.id}`}>
+                        {doc.confidence}%
+                      </span>
+                    </div>
                   </div>
 
                   <div className="flex gap-1">

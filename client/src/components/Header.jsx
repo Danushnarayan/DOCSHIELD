@@ -8,13 +8,15 @@ export default function Header({ isAuthenticated = true }) {
   const [location] = useLocation();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-card">
+    <header className="sticky top-0 z-50 border-b border-border bg-card/80 backdrop-blur-xl shadow-sm">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex h-16 items-center justify-between gap-4">
           <Link href="/">
-            <a className="flex items-center gap-2 hover-elevate rounded-md px-3 py-2 -ml-3" data-testid="link-home">
-              <Shield className="h-6 w-6 text-primary" />
-              <span className="text-lg font-semibold">DocShield</span>
+            <a className="flex items-center gap-2 hover-elevate rounded-lg px-3 py-2 -ml-3 group" data-testid="link-home">
+              <div className="p-1.5 rounded-lg bg-gradient-to-br from-primary to-primary/60 shadow-lg shadow-primary/30 group-hover:shadow-primary/50 transition-all">
+                <Shield className="h-5 w-5 text-primary-foreground" />
+              </div>
+              <span className="text-lg font-bold bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">DocShield</span>
             </a>
           </Link>
 
