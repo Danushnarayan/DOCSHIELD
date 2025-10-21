@@ -1,7 +1,7 @@
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { CheckCircle2, XCircle, AlertTriangle, Download, RotateCcw } from 'lucide-react';
+import { CheckCircle2, XCircle, AlertTriangle, Download, RotateCcw, Eye } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
 import {
   Accordion,
@@ -9,6 +9,13 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 
 export default function ResultsView({ result, onNewScan }) {
   const getStatusConfig = (status) => {
@@ -103,9 +110,29 @@ export default function ResultsView({ result, onNewScan }) {
             </div>
 
             <div>
-              <h3 className="text-lg font-bold mb-3 flex items-center gap-2">
-                <div className="w-1 h-6 bg-primary rounded-full"></div>
-                Extracted Information
+              <h3 className="text-lg font-bold mb-3 flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <div className="w-1 h-6 bg-primary rounded-full"></div>
+                  Extracted Information
+                </div>
+                {/* THIS IS THE NEW PART */}
+                <Dialog>
+                  <DialogTrigger asChild>
+                    <Button variant="outline" size="sm">
+                      <Eye className="h-4 w-4 mr-2" /> View Full Text
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent className="sm:max-w-[625px]">
+                    <DialogHeader>
+                      <DialogTitle>Full Extracted Text</DialogTitle>
+                    </DialogHeader>
+                    <div className="mt-4 max-h-[60vh] overflow-y-auto rounded-md bg-muted p-4 whitespace-pre-wrap">
+                      <p className="text-sm text-muted-foreground">
+                        {result.fullOcrText || "No text extracted."}
+                      </p>
+                    </div>
+                  </DialogContent>
+                </Dialog>
               </h3>
               <Card className="p-5 bg-gradient-to-br from-muted/50 to-muted/30 border border-border/50">
                 <dl className="space-y-2 text-sm">

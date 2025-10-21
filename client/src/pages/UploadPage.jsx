@@ -7,35 +7,35 @@ import ResultsView from '@/components/ResultsView';
 export default function UploadPage() {
   const [stage, setStage] = useState('upload');
   const [result, setResult] = useState(null);
+  const [error, setError] = useState(null); // For handling API errors
 
-  const handleUpload = (type, file) => {
-    setStage('processing');
-  };
+  // This function now sends the file to your backend
+  const handleUpload = async (type, file) => {
+    setStage('processing'); // Show the loading/processing screen
+    setError(null); // Clear previous errors
 
-  const handleProcessingComplete = () => {
-    const mockResult = {
-      status: 'verified',
-      documentType: 'Aadhar Card',
-      confidence: 92,
-      extractedData: {
-        name: 'John Doe',
-        documentNumber: '1234 5678 9012',
-        dateOfBirth: '01/01/1990',
-      },
-      validationRules: [
-        { name: 'Format Validation', passed: true },
-        { name: 'Checksum Verification', passed: true },
-        { name: 'Date Format Check', passed: true },
-      ],
-      forgeryProbability: 8,
-      mlFindings: [
-        'Document structure matches expected pattern',
-        'Font consistency verified',
-        'No tampering detected in security features',
-      ],
-    };
-    setResult(mockResult);
-    setStage('results');
+    const formData = new FormData();
+    formData.append('file', file);
+
+    try {
+      // Fetch data from your Express backend's API endpoint
+      const response = await fetch('/api/upload', {
+        method: 'POST',
+        body: formData,
+      });
+
+      if (!response.ok) {
+        throw new Error(`Server error: ${response.statusText}`);
+      }
+
+      const data = await response.json();
+      setResult(data); // Store the real result from the backend
+      setStage('results'); // Switch to the results view
+    } catch (err) {
+      console.error('Failed to upload and process document:', err);
+      setError('Sorry, something went wrong. Please try again.');
+      setStage('upload'); // Go back to the upload screen on error
+    }
   };
 
   const handleNewScan = () => {
@@ -48,9 +48,17 @@ export default function UploadPage() {
       <Header />
       <main className="mx-auto max-w-7xl px-4 sm:px-6 py-8">
         {stage === 'upload' && <DocumentUpload onUpload={handleUpload} />}
-        {stage === 'processing' && <ProcessingView onComplete={handleProcessingComplete} />}
+
+        {/* The ProcessingView now acts as a loading indicator while we wait for the API */}
+        {stage === 'processing' && <ProcessingView />}
+
         {stage === 'results' && result && (
           <ResultsView result={result} onNewScan={handleNewScan} />
+        )}
+
+        {/* Display an error message if the API call fails */}
+        {error && stage === 'upload' && (
+           <p className="text-center text-red-500 mt-4 font-semibold">{error}</p>
         )}
       </main>
     </div>
